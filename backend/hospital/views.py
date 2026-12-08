@@ -30,7 +30,6 @@ class PatientViewSet(viewsets.ModelViewSet):
 class DoctorViewSet(viewsets.ModelViewSet):
     queryset = Doctor.objects.all()
     serializer_class = DoctorSerializer
-    authentication_classes = []
     def get_permissions(self):
         print(f"🟢 DoctorViewSet.get_permissions called - method: {self.request.method}")
         if self.request.method == 'GET':
