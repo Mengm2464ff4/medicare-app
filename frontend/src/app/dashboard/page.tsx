@@ -25,9 +25,9 @@ export default function DashboardPage() {
     const headers = { Authorization: `Bearer ${token}` };
 
     Promise.all([
-      axios.get('http://127.0.0.1:8000/api/patients/', { headers }),
-      axios.get('http://127.0.0.1:8000/api/appointments/', { headers }),
-      axios.get('http://127.0.0.1:8000/api/doctors/') // 
+      axios.get('https://medicare-app-zzys.onrender.com/api/patients/', { headers }),
+      axios.get('https://medicare-app-zzys.onrender.com/api/appointments/', { headers }),
+      axios.get('https://medicare-app-zzys.onrender.com/api/doctors/', { headers }) // 
     ]).then(([resPatients, resAppointments, resDoctors]) => {
       setPatients(resPatients.data);
       setAppointments(resAppointments.data);

@@ -40,7 +40,7 @@ export default function InvoicesPage() {
     }
     setLoading(true);
     axios
-      .get('http://127.0.0.1:8000/api/invoices/', {
+      .get('https://medicare-app-zzys.onrender.com/api/invoices/', {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => setInvoices(res.data))
@@ -59,7 +59,7 @@ export default function InvoicesPage() {
 
     try {
       const res = await axios.post(
-        `http://127.0.0.1:8000/api/payments/${invoice.id}/create-intent/`,
+        `https://medicare-app-zzys.onrender.com/api/payments/${invoice.id}/create-intent/`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -109,7 +109,7 @@ export default function InvoicesPage() {
     if (selectedInvoice) {
       try {
         await axios.patch(
-          `http://127.0.0.1:8000/api/invoices/${selectedInvoice.id}/`, 
+          `https://medicare-app-zzys.onrender.com/api/invoices/${selectedInvoice.id}/`, 
           { is_paid: true }, // Update the database!
           { headers: { Authorization: `Bearer ${token}` } }
         );

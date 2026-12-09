@@ -26,7 +26,7 @@ export default function ForgotPasswordPage() {
 
     try {
       // Send request to Django
-      const res = await axios.post('http://127.0.0.1:8000/api/users/forgot-password/', { email });
+      const res = await axios.post('https://medicare-app-zzys.onrender.com/api/users/forgot-password/', { email });
       setMessage(res.data.message);
     } catch (err: any) {
       console.error(err);

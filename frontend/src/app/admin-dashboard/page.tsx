@@ -18,10 +18,10 @@ export default function AdminDashboard() {
     const headers = { Authorization: `Bearer ${token}` };
 
     Promise.all([
-      axios.get('http://127.0.0.1:8000/api/patients/', { headers }),
-      axios.get('http://127.0.0.1:8000/api/doctors/', { headers }),
-      axios.get('http://127.0.0.1:8000/api/appointments/', { headers }),
-      axios.get('http://127.0.0.1:8000/api/invoices/', { headers })
+      axios.get('https://medicare-app-zzys.onrender.com/api/patients/', { headers }),
+      axios.get('https://medicare-app-zzys.onrender.com/api/doctors/'), // No headers needed here
+      axios.get('https://medicare-app-zzys.onrender.com/api/appointments/', { headers }),
+      axios.get('https://medicare-app-zzys.onrender.com/api/invoices/', { headers })
     ]).then(([p, d, a, i]) => {
       setStats({ patients: p.data.length, doctors: d.data.length, appointments: a.data.length, invoices: i.data.length });
       setLoading(false);

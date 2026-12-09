@@ -18,7 +18,7 @@ export default function ProfilePage() {
       }
 
       try {
-        const res = await fetch('http://127.0.0.1:8000/api/users/me/', {
+        const res = await fetch('https://medicare-app-zzys.onrender.com/api/users/me/', {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (res.ok) {

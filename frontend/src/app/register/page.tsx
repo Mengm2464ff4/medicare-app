@@ -22,7 +22,7 @@ export default function RegisterPage() {
 
     try {
       // 1. Create the User in Django
-      await axios.post("http://127.0.0.1:8000/api/users/register/", {
+      await axios.post("https://medicare-app-zzys.onrender.com/api/users/register/", {
         username,
         email,
         password,

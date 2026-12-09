@@ -22,8 +22,8 @@ export default function CreatePrescription() {
     const headers = { Authorization: `Bearer ${token}` };
     
     Promise.all([
-      axios.get('http://127.0.0.1:8000/api/appointments/', { headers }),
-      axios.get('http://127.0.0.1:8000/api/medicines/', { headers })
+       axios.get('https://medicare-app-zzys.onrender.com/api/appointments/', { headers }),
+       axios.get('https://medicare-app-zzys.onrender.com/api/medicines/', { headers })
     ]).then(([resA, resM]) => {
       setAppointments(resA.data);
       setMedicines(resM.data);
@@ -45,7 +45,7 @@ export default function CreatePrescription() {
     const token = localStorage.getItem('access_token');
     
     try {
-      await axios.post('http://127.0.0.1:8000/api/prescriptions/', {
+      await axios.post('https://medicare-app-zzys.onrender.com/api/prescriptions/', {
         appointment: selectedAppointment,
         medicines: selectedMedicines,
         instructions: instructions

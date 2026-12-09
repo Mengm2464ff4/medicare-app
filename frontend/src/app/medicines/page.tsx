@@ -17,7 +17,7 @@ export default function MedicineManagement() {
     const token = localStorage.getItem('access_token');
     if (!token) { router.push('/login'); return; }
     
-    axios.get('http://127.0.0.1:8000/api/medicines/', { 
+    axios.get('https://medicare-app-zzys.onrender.com/api/medicines/', { 
       headers: { Authorization: `Bearer ${token}` } 
     })
     .then(res => {
@@ -40,7 +40,7 @@ export default function MedicineManagement() {
     const token = localStorage.getItem('access_token');
     
     try {
-      await axios.post('http://127.0.0.1:8000/api/medicines/', {
+      await axios.post('https://medicare-app-zzys.onrender.com/api/medicines/', {
         name, stock, price
       }, { headers: { Authorization: `Bearer ${token}` } });
       

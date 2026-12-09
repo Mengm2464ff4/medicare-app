@@ -58,7 +58,7 @@ export default function DoctorsPage() {
       }
     }
 
-    axios.get('http://127.0.0.1:8000/api/doctors/')
+    axios.get('https://medicare-app-zzys.onrender.com/api/doctors/')
       .then(res => {
         const formattedDoctors = res.data.map((doc: any) => {
           let imageUrl = doc.user.profile_picture;

@@ -40,7 +40,7 @@ export default function PrescriptionsPage() {
     const token = localStorage.getItem('access_token');
     try {
       // Fetch the PDF as a blob
-      const res = await axios.get(`http://127.0.0.1:8000/api/prescriptions/${id}/pdf/`, {
+      const res = await axios.get(`https://medicare-app-zzys.onrender.com/api/prescriptions/${id}/pdf/`, {
         headers: { Authorization: `Bearer ${token}` },
         responseType: 'blob' // 👈 Important for downloading files
       });

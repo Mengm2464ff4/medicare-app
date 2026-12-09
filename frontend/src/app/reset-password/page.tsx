@@ -23,7 +23,7 @@ function ResetPasswordContent() {
     setError('');
 
     try {
-      const res = await axios.post('http://127.0.0.1:8000/api/users/reset-password/', { uid, token, password });
+      const res = await axios.post('https://medicare-app-zzys.onrender.com/api/users/reset-password/', { uid, token, password });
       setMessage(res.data.message);
       setTimeout(() => router.push('/login'), 3000);
     } catch (err: any) {
