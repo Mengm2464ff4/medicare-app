@@ -35,8 +35,6 @@ cloudinary.config(
 # Tell Django to use Cloudinary for media files
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
-# បន្ថែមនៅខាងក្រោម
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 # Keep your MEDIA_URL, but you can comment out MEDIA_ROOT
 # MEDIA_URL = '/media/'
@@ -71,11 +69,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     
-    'django.contrib.staticfiles',
-    
-    # ✅ Cloudinary MUST be BEFORE staticfiles
+    # ✅ Cloudinary MUST be before staticfiles for CSS to load on Render
     'cloudinary_storage',
     'cloudinary',
+    
+    'django.contrib.staticfiles',
     
     'rest_framework',
     'corsheaders',
@@ -83,16 +81,17 @@ INSTALLED_APPS = [
 ]
 
 STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]
-STATIC_ROOT = BASE_DIR / "staticfiles"
 STRIPE_WEBHOOK_SECRET = 'whsec_dKzOqZqfi72iRqHR0IY5kobmZ6ImlbCx'
+# ✅ ADD THIS LINE
+STATICFILES_STORAGE = 'cloudinary_storage.storage.StaticCloudinaryStorage'
+
 
 X_FRAME_OPTIONS = "SAMEORIGIN"
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware', 
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # 👈 ADD THIS HERE
+    # 'whitenoise.middleware.WhiteNoiseMiddleware',  # 👈 ADD THIS HERE
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
