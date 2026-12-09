@@ -5,7 +5,7 @@ class User(AbstractUser):
     ROLE_CHOICES = (('admin', 'Admin'), ('doctor', 'Doctor'), ('patient', 'Patient'))
     role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='patient')
     phone_number = models.CharField(max_length=15, blank=True, null=True)
-    profile_picture = models.ImageField(upload_to='profiles/', blank=True, null=True)
+    profile_picture = models.URLField(blank=True, null=True)
     def __str__(self): return f"{self.username} ({self.role})"
 
 class Patient(models.Model):
