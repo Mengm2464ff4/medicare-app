@@ -61,20 +61,21 @@ if RENDER_EXTERNAL_HOSTNAME:
 # Application definition
 
 INSTALLED_APPS = [
-    'jazzmin',  
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'django.contrib.staticfiles',
     
-      # Apps ថ្មី
+    # ✅ Cloudinary MUST be BEFORE staticfiles
+    'cloudinary_storage',
+    'django.contrib.staticfiles',
+    'cloudinary',
+    
     'rest_framework',
     'corsheaders',
     'hospital',
-    'cloudinary_storage',
-    'cloudinary',
 ]
 
 STATIC_URL = "static/"
