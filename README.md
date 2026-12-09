@@ -34,3 +34,9 @@ A modern, full-stack healthcare management system built with **Next.js**, **Djan
 
 ## 📸 Screenshots
 (Add a few screenshots of your app here if you want to make it look professional!)
+# 🏥 MediCare - Full Stack Healthcare App
+
+🔴 **Live Demo:** [https://your-vercel-link.vercel.app](https://your-vercel-link.vercel.app)
+⚙️ **Backend API:** [https://medicare-app-zzys.onrender.com](https://medicare-app-zzys.onrender.com)
+
+...
