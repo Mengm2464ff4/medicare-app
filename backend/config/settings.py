@@ -35,6 +35,7 @@ cloudinary.config(
 # Tell Django to use Cloudinary for media files
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
+
 # Keep your MEDIA_URL, but you can comment out MEDIA_ROOT
 MEDIA_URL = '/media/'
 
@@ -353,5 +354,3 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 
-
-MEDIA_ROOT = BASE_DIR / 'media'
