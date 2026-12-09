@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 from datetime import timedelta
+import cloudinary
 import os
 import dj_database_url
 from dotenv import load_dotenv
@@ -23,6 +24,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent   # = backend/
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+cloudinary.config(
+    cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME'),
+    api_key=os.environ.get('CLOUDINARY_API_KEY'),
+    api_secret=os.environ.get('CLOUDINARY_API_SECRET'),
+)
+
+
+# Tell Django to use Cloudinary for media files
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+
+# Keep your MEDIA_URL, but you can comment out MEDIA_ROOT
+MEDIA_URL = '/media/'
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -59,6 +73,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
     'hospital',
+    'cloudinary_storage',
+    'cloudinary',
 ]
 
 STATIC_URL = "static/"
@@ -336,5 +352,4 @@ EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 
 
-MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
