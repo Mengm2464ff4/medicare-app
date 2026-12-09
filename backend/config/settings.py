@@ -32,16 +32,6 @@ cloudinary.config(
 )
 
 
-# Tell Django to use Cloudinary for media files
-DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
-
-
-# Keep your MEDIA_URL, but you can comment out MEDIA_ROOT
-# MEDIA_URL = '/media/'
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
-
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-your-default-fallback-key')
 
@@ -82,9 +72,13 @@ INSTALLED_APPS = [
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# ✅ WhiteNoise handles Admin CSS
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 STRIPE_WEBHOOK_SECRET = 'whsec_dKzOqZqfi72iRqHR0IY5kobmZ6ImlbCx'
-# ✅ ADD THIS LINE
-STATICFILES_STORAGE = 'cloudinary_storage.storage.StaticCloudinaryStorage'
+
+
+# ✅ Cloudinary handles uploaded images
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
 
 X_FRAME_OPTIONS = "SAMEORIGIN"
@@ -92,7 +86,7 @@ X_FRAME_OPTIONS = "SAMEORIGIN"
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware', 
     'django.middleware.security.SecurityMiddleware',
-    # 'whitenoise.middleware.WhiteNoiseMiddleware',  # 👈 ADD THIS HERE
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # 👈 ADD THIS HERE
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
