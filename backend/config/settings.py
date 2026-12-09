@@ -81,6 +81,7 @@ INSTALLED_APPS = [
 ]
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 STRIPE_WEBHOOK_SECRET = 'whsec_dKzOqZqfi72iRqHR0IY5kobmZ6ImlbCx'
 # ✅ ADD THIS LINE
 STATICFILES_STORAGE = 'cloudinary_storage.storage.StaticCloudinaryStorage'
