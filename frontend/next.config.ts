@@ -22,12 +22,11 @@ const nextConfig: NextConfig = {
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://*.stripe.com",
               "style-src 'self' 'unsafe-inline'",
-              
-              // 👈 ADDED http://127.0.0.1:8000 AND http://localhost:8000 HERE
-              "img-src 'self' data: blob: http://127.0.0.1:8000 http://localhost:8000 https://*.stripe.com https://images.unsplash.com",
-              
+              // ✅ Added the live Render URL here
+              "img-src 'self' data: blob: http://127.0.0.1:8000 http://localhost:8000 https://medicare-app-zzys.onrender.com https://*.stripe.com https://images.unsplash.com",
               "font-src 'self' data:",
-              "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 https://api.stripe.com https://*.stripe.com",
+              // ✅ Added the live Render URL here
+              "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 https://medicare-app-zzys.onrender.com https://api.stripe.com https://*.stripe.com",
               "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://*.stripe.com",
               "object-src 'none'",
               "base-uri 'self'",
