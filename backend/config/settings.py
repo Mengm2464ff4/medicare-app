@@ -36,8 +36,7 @@ cloudinary.config(
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
 # បន្ថែមនៅខាងក្រោម
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 # Keep your MEDIA_URL, but you can comment out MEDIA_ROOT
 # MEDIA_URL = '/media/'
