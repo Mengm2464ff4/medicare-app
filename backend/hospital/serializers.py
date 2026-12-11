@@ -2,19 +2,9 @@ from rest_framework import serializers
 from .models import User, Patient, Doctor, Appointment, Prescription, Medicine, Invoice
 
 class UserSerializer(serializers.ModelSerializer):
-    profile_picture = serializers.SerializerMethodField()
-
     class Meta:
         model = User
         fields = ('id', 'username', 'email', 'role', 'first_name', 'last_name', 'phone_number', 'profile_picture')
-
-    def get_profile_picture(self, obj):
-        if obj.profile_picture:
-            request = self.context.get('request')
-            if request:
-                return request.build_absolute_uri(obj.profile_picture.url)
-            return obj.profile_picture.url
-        return None
 
 class PatientSerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
