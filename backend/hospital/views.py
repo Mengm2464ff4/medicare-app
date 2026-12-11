@@ -210,7 +210,7 @@ def register_user(request):
         message,
         settings.DEFAULT_FROM_EMAIL,
         [email],
-        fail_silently=False,
+        fail_silently=True,
     )
 
     return Response({"message": "Registration successful. Please check your email to verify."}, status=201)
