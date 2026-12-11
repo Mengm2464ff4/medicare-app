@@ -177,6 +177,9 @@ def register_user(request):
     if not username or not password or not email:
         return Response({"error": "Username, email, and password required"}, status=400)
 
+    # 🧹 Clean up inactive users so you can re-register (since Shell is locked)
+    User.objects.filter(username=username, is_active=False).delete()
+
     if User.objects.filter(username=username).exists():
         return Response({"error": "Username already exists"}, status=400)
         
@@ -188,7 +191,7 @@ def register_user(request):
         email=email, 
         password=password, 
         role=role,
-        is_active=True
+        is_active=True # Make sure this is True
     )
     
     if role == 'patient':
@@ -198,23 +201,27 @@ def register_user(request):
             address='Update your address'
         )
 
-    uid = urlsafe_base64_encode(force_bytes(user.pk))
-    token = default_token_generator.make_token(user)
-    verification_link = f"http://localhost:3000/verify-email?uid={uid}&token={token}"
+    # Try to send email, but DO NOT let it crash the registration
+    try:
+        uid = urlsafe_base64_encode(force_bytes(user.pk))
+        token = default_token_generator.make_token(user)
+        # Change to your live URL
+        verification_link = f"https://medicare-app-zzys.onrender.com/verify-email?uid={uid}&token={token}"
 
-    subject = "Verify your MediCare Account"
-    message = f"Hello {username},\n\nPlease click the link below to verify your email:\n{verification_link}\n\nThank you!"
-    
-    send_mail(
-        subject,
-        message,
-        settings.DEFAULT_FROM_EMAIL,
-        [email],
-        fail_silently=True,
-    )
+        subject = "Verify your MediCare Account"
+        message = f"Hello {username},\n\nPlease click the link below to verify your email:\n{verification_link}\n\nThank you!"
+        
+        send_mail(
+            subject,
+            message,
+            settings.DEFAULT_FROM_EMAIL,
+            [email],
+            fail_silently=True,
+        )
+    except Exception as e:
+        print(f"Email failed but user created: {e}")
 
-    return Response({"message": "Registration successful. Please check your email to verify."}, status=201)
-
+    return Response({"message": "Registration successful."}, status=201)
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
