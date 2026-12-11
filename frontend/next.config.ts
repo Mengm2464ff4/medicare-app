@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
               "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://*.stripe.com",
               "style-src 'self' 'unsafe-inline'",
               // ✅ Added the live Render URL here
-             "img-src 'self' data: blob: http://127.0.0.1:8000 http://localhost:8000 https://medicare-app-zzys.onrender.com https://*.stripe.com https://images.unsplash.com https://i.pinimg.com",
+              "img-src * data: blob:;",
               "font-src 'self' data:",
               // ✅ Added the live Render URL here
               "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 https://medicare-app-zzys.onrender.com https://api.stripe.com https://*.stripe.com",
