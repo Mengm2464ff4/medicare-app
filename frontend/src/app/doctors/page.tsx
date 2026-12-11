@@ -85,11 +85,12 @@ export default function DoctorsPage() {
       });
   }, []);
 
-  const filteredDoctors = allDoctors.filter((doc) => {
+     const filteredDoctors = allDoctors.filter((doc) => {
     const matchesSearch = doc.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesSpec = activeSpec === 'All' || 
-    doc.spec.toLowerCase().includes(activeSpec.toLowerCase().slice(0, -1)) || 
-    activeSpec.toLowerCase().includes(doc.spec.toLowerCase());
+    
+    // ✅ Simple, direct match. If the button says "Cardiology", it looks for "Cardiology"
+    const matchesSpec = activeSpec === 'All' || doc.spec === activeSpec;
+    
     return matchesSearch && matchesSpec;
   });
 
