@@ -4,13 +4,14 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
 import { motion } from 'framer-motion';
-import { Activity, Lock, User, Mail, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { Activity, Lock, User, Mail, ArrowRight, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 
 export default function RegisterPage() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState(""); // 👈 New state for success message
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
@@ -18,20 +19,25 @@ export default function RegisterPage() {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setSuccess(""); // Clear previous success message
     setLoading(true);
 
     try {
-      // 1. Create the User in Django
       await axios.post("https://medicare-app-zzys.onrender.com/api/users/register/", {
         username,
         email,
         password,
-        role: "patient" // Everyone who registers from the frontend is a patient
+        role: "patient"
       });
 
-      // 2. Automatically log them in after registering
-      router.push("/login");
+      // 👈 SHOW SUCCESS MESSAGE
+      setSuccess("Account created successfully! Redirecting to login...");
       
+      // Wait 3 seconds, then redirect
+      setTimeout(() => {
+        router.push("/login");
+      }, 3000);
+
     } catch (err: any) {
       if (err.response?.data) {
         setError(JSON.stringify(err.response.data));
@@ -100,9 +106,18 @@ export default function RegisterPage() {
             <p className="text-gray-500 font-medium">Start managing your health today</p>
           </div>
 
+          {/* 👈 SHOW ERROR */}
           {error && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-red-50 text-red-600 p-4 rounded-xl mb-6 text-sm font-semibold text-center border border-red-100">
               {error}
+            </motion.div>
+          )}
+
+          {/* 👈 SHOW SUCCESS MESSAGE */}
+          {success && (
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-green-50 text-green-700 p-4 rounded-xl mb-6 text-sm font-semibold text-center border border-green-200 flex items-center justify-center gap-2">
+              <CheckCircle2 size={18} />
+              {success}
             </motion.div>
           )}
 
@@ -120,6 +135,7 @@ export default function RegisterPage() {
                   className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition text-gray-900 font-medium"
                   placeholder="Choose a username"
                   required
+                  disabled={!!success} // Disable if success
                 />
               </div>
             </div>
@@ -137,11 +153,15 @@ export default function RegisterPage() {
                   className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition text-gray-900 font-medium"
                   placeholder="you@example.com"
                   required
+                  disabled={!!success}
                 />
               </div>
+              <p className="text-xs text-gray-400 mt-1 ml-1">
+                * Please use a valid email if you want password reset links.
+              </p>
             </div>
 
-                       <div>
+            <div>
               <label className="block text-sm font-bold text-gray-700 mb-1">Password</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -154,6 +174,7 @@ export default function RegisterPage() {
                   className="w-full pl-12 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white outline-none transition text-gray-900 font-medium"
                   placeholder="Create a strong password"
                   required
+                  disabled={!!success}
                 />
                 <button 
                   type="button" 
@@ -167,12 +188,12 @@ export default function RegisterPage() {
             
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !!success}
               className="w-full bg-blue-600 text-white py-3 rounded-xl hover:bg-blue-700 transition font-bold shadow-lg shadow-blue-200 flex justify-center items-center gap-2 mt-4 transform hover:-translate-y-0.5 disabled:opacity-70"
             >
-              {loading ? 'Creating...' : (
+              {loading ? 'Creating...' : (success ? 'Success!' : (
                 <>Sign Up <ArrowRight size={18} /></>
-              )}
+              ))}
             </button>
           </form>
           
